@@ -1,0 +1,333 @@
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-border: rgba(15, 23, 42, 0.11);
+  --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --text-primary: #0f172a;
+  --text-secondary: #526075;
+  --btn-hover: rgba(15, 23, 42, 0.05);
+  --btn-active-bg: #0f172a;
+  --btn-active-fg: #ffffff;
+  --badge-bg: #f1f5f9;
+  --badge-border: rgba(15, 23, 42, 0.09);
+  --accent-dot: #10b981;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #eef3f8;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+canvas.ugm-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* Swiss Light HUD Layer */
+.hud-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.hud-card {
+  pointer-events: auto;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 10px;
+}
+
+/* Top-Left Telemetry & Brand Card */
+.hud-header {
+  align-self: flex-start;
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hud-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-brand-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #0f172a;
+  flex-shrink: 0;
+}
+
+.hud-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.hud-badge {
+  margin-left: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.hud-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-dot);
+}
+
+.hud-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.hud-coords {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.hud-sep {
+  opacity: 0.5;
+}
+
+.hud-zone {
+  font-weight: 500;
+}
+
+/* Bottom Camera & Lighting Dock */
+.hud-dock-wrap {
+  align-self: center;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hud-dock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.hud-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.hud-presets {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hud-btn,
+.hud-seg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.hud-btn:hover,
+.hud-seg-btn:hover {
+  background: var(--btn-hover);
+  color: var(--text-primary);
+}
+
+.hud-btn.is-active {
+  background: var(--btn-active-bg);
+  color: var(--btn-active-fg);
+}
+
+.hud-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--card-border);
+  flex-shrink: 0;
+}
+
+.hud-lighting {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.045);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.hud-seg-btn {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  border-radius: 5px;
+}
+
+.hud-seg-btn.is-active {
+  background: #ffffff;
+  color: var(--text-primary);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+/* Loading Pill */
+.hud-loader {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 9px 15px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--text-primary);
+  z-index: 20;
+  transition: opacity 0.25s ease;
+}
+
+.hud-loader.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .hud-root {
+    padding: 10px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .hud-header {
+    padding: 8px 11px;
+  }
+
+  .hud-title {
+    font-size: 13px;
+  }
+
+  .hud-dock {
+    padding: 5px;
+    gap: 6px;
+  }
+
+  .hud-btn {
+    padding: 6px 9px;
+    font-size: 11.5px;
+  }
+}
+
+/* CSS-only Tilt-Shift diorama blur: two pointer-events-none bands (zero WebGL cost) */
+.tilt-shift {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.25s ease;
+}
+
+.tilt-shift.is-off {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.tilt-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.tilt-top {
+  top: 0;
+  height: 26vh;
+  backdrop-filter: blur(6.5px) saturate(1.12);
+  -webkit-backdrop-filter: blur(6.5px) saturate(1.12);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+}
+
+.tilt-bottom {
+  bottom: 0;
+  height: 22vh;
+  backdrop-filter: blur(5.5px) saturate(1.12);
+  -webkit-backdrop-filter: blur(5.5px) saturate(1.12);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 35%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+}
+.hud-blur-btn .hud-blur-state {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.7;
+}
+
+.hud-blur-btn.is-on {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--text-primary);
+}
